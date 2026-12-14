@@ -30,7 +30,9 @@ ChartJS.register(
 );
 
 const AdminDashboard = () => {
-  return <></>;
+  return <>
+  Admin
+  </>;
 };
 
 export default AdminDashboard;
