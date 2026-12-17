@@ -20,7 +20,7 @@ const SideBar = ({ isSideBarOpen, setIsSideBarOpen, setSelectedComponent }) => {
   //  here selectselect component is used fot to rander the data that has been seleecte sucha as if the used has seleted the my bowwor boook then 
 
 //  it will shown only the borrowed books and like wise make goens for othe compennti my added  books
-  // const {} = useSelector(state => state.popup);
+  const {} = useSelector(state => state.popup);
 
 const { loading, error, message, user, isAuthenticated} = useSelector(state=> state.auth);
 
