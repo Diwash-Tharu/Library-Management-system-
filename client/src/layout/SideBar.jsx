@@ -9,9 +9,12 @@ import settingIcon from "../assets/setting-white.png";
 import usersIcon from "../assets/people.png";
 import { RiAdminFill } from "react-icons/ri";
 import { useDispatch, useSelector } from "react-redux";
-import { logout, resetAuthSlice } from "../store/slices/authSlice.js"
+import { logout, resetAuthSlice } from "../store/slices/authSlice.js";
 import {toast} from "react-toastify"
-import { BookAIcon } from "lucide-react";
+import { toggleNewAdminPopup } from "../store/slices/popUpSlice.js";
+import    AddNewAdmin  from "../popups/AddNewAdmin.jsx"
+// import { addNewAdmin } from "../popups/AddNewAdmin.jsx";
+// import { BookAIcon } from "lucide-react";
 
 const SideBar = ({ isSideBarOpen, setIsSideBarOpen, setSelectedComponent }) => {
 
@@ -20,7 +23,7 @@ const SideBar = ({ isSideBarOpen, setIsSideBarOpen, setSelectedComponent }) => {
   //  here selectselect component is used fot to rander the data that has been seleecte sucha as if the used has seleted the my bowwor boook then 
 
 //  it will shown only the borrowed books and like wise make goens for othe compennti my added  books
-  const {} = useSelector(state => state.popup);
+  const { addNewAdminPopup} = useSelector(state => state.popup);
 
 const { loading, error, message, user, isAuthenticated} = useSelector(state=> state.auth);
 
@@ -44,6 +47,9 @@ useEffect(()=>{
 
 
   return (
+
+    <>
+    {/* < AddNewAdmin/> */}
     <aside className={`${isSideBarOpen ? "left-0":"-left-full"} z-10 transistion-all duration-700 md:relative md:left-0 flex w-64 bg-black text-white flex-col h-full`}
     style={{position:"fixed"}}
     >
@@ -69,7 +75,7 @@ useEffect(()=>{
 
       {
         //  if the use is auninticate and  he is admin then we can use these  shoe these button 
-        isAuthenticated && user?.role==="Admin" && (
+        // isAuthenticated && user?.role==="Admin" && (
 
           <>
           <button className="w-full py-2 font-medium bg-transparent rounded-md hover:crusor-pointed flex items-center space-x-2"
@@ -88,7 +94,7 @@ useEffect(()=>{
 
 
           <button className="w-full py-2 font-medium bg-transparent rounded-md hover:crusor-pointed flex items-center space-x-2"
-          // onClick={()=>setSelectedComponent("Users")} 
+          onClick={()=>dispatch(toggleNewAdminPopup())} 
           >
             <RiAdminFill className ="w-6 h-6"/><span>
               Add New Admin
@@ -97,7 +103,7 @@ useEffect(()=>{
           
           </>
 
-        )
+      //   )
       }
 
         {isAuthenticated && user?.role ==="User" && (
@@ -140,6 +146,11 @@ useEffect(()=>{
         className="h-fit w-fit absolute top-0 right-4 mt-4 block md:hidden"
         />
     </aside>
+
+{/*  this below code will execuate when the addNewAdminPopum is true then  it will call the AddNewAdmin page from popups  */}
+    { addNewAdminPopup && <AddNewAdmin />}
+    
+    </>
   );
 };
 
